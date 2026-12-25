@@ -14,7 +14,7 @@
 
 - [x] Açık belirsizlik işareti yok.
 - [x] FR-001–005 bağımsız örneklerle sınanabilir.
-- [x] SC-001–004 ölçülebilir.
+- [x] SC-001–005 ölçülebilir.
 - [x] Başarı belirli bir teknolojiye bağlı değil.
 - [x] Kabul senaryoları tanımlı.
 - [x] Sınır durumları listelendi.

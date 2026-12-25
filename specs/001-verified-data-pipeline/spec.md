@@ -8,6 +8,12 @@
 
 **Input**: Flow üzerinden güncel AiSList sürümünü doğrula ve hatalı güncellemede son geçerli veriyi koru.
 
+## Clarifications
+
+### Session 2026-12-25
+
+- Q: Yerel liste bozulmuşsa aynı sürüm nasıl ele alınır? → A: İmzalı yerel sürüm bilgisi geçerliyse aynı sürüm ve aynı içerik özetiyle yeniden indirip doğrula. Güvenilir sürüm bilgisi kaybolmuşsa hata bildir.
+
 ## User Scenarios & Testing
 
 ### User Story 1 - İlk güvenilir listeyi edinme (Priority: P1)
@@ -40,12 +46,15 @@ yayın için yeni çıktı üretmek istemiyorum.
 
 **Independent Test**: Aynı sürümü iki kez çalıştır, ardından eski ve yeni sürümleri dene.
 
-1. **Given** aynı doğrulanmış sürüm ve içerik özeti, **When** kontrol tekrarlanır,
+1. **Given** sağlam yerel liste ve aynı doğrulanmış sürüm ve içerik özeti, **When** kontrol tekrarlanır,
    **Then** sonuç değişmedi olur ve yeni liste indirilmez.
 2. **Given** daha eski bir sürüm veya aynı sürümde farklı içerik özeti,
    **When** kontrol yapılır, **Then** güncelleme reddedilir.
 3. **Given** daha yeni geçerli bir sürüm, **When** tüm kontroller tamamlanır,
    **Then** önceki kayıt tek adımda yeni kayıtla değiştirilir.
+4. **Given** bozuk yerel liste ve sağlam imzalı sürüm bilgisi, **When** aynı
+   sürüm ve özet doğrulanır, **Then** tam listeyi bir kez indir ve yalnızca
+   tüm kontroller geçerse değiştir. Onarım başarısızsa bozuk veriyi kullanma.
 
 ### Edge Cases
 
@@ -78,9 +87,11 @@ yarım kalan kayıt işlemi ikinci öyküdeki hata davranışını izler.
 - **SC-001** Geçerli örneklerde dört sayacın tamamı yayımlanan sayılarla eşleşir.
 - **SC-002** Her hata örneğinde eski kayıtta değişen bayt sayısı sıfırdır.
   İlk çalıştırmada aynı hatalar sıfır geçerli kayıt üretir.
-- **SC-003** Tekrar denemesinde ek tam liste indirme ve kayıt sayısı sıfırdır.
+- **SC-003** Sağlam yerel kayıtla tekrar denemesinde ek tam liste indirme ve kayıt sayısı sıfırdır.
 - **SC-004** Geçerli yeni sürüm yalnızca bir kez etkinleşir. Hiçbir eski veya
   çelişkili sürüm etkinleşmez.
+- **SC-005** Aynı sürümün başarılı onarımında tek indirme ve tek değişim yapılır.
+  Yerel imza doğrulanamıyorsa hiçbir değişim yapılmaz.
 
 ## Assumptions
 
