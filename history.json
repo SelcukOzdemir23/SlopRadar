@@ -1,0 +1,1004 @@
+[
+  {
+    "version": 14,
+    "counts": {
+      "block_handles": 70714,
+      "block_ids": 33788,
+      "warn_handles": 1361,
+      "warn_ids": 484
+    },
+    "generatedAt": null,
+    "gapAfterVersion": null,
+    "changes": null
+  },
+  {
+    "version": 15,
+    "counts": {
+      "block_handles": 70747,
+      "block_ids": 38492,
+      "warn_handles": 1363,
+      "warn_ids": 591
+    },
+    "generatedAt": null,
+    "gapAfterVersion": null,
+    "changes": {
+      "block_handles": {
+        "added": 33,
+        "removed": 0,
+        "net": 33
+      },
+      "block_ids": {
+        "added": 4704,
+        "removed": 0,
+        "net": 4704
+      },
+      "warn_handles": {
+        "added": 2,
+        "removed": 0,
+        "net": 2
+      },
+      "warn_ids": {
+        "added": 107,
+        "removed": 0,
+        "net": 107
+      }
+    }
+  },
+  {
+    "version": 16,
+    "counts": {
+      "block_handles": 70802,
+      "block_ids": 43216,
+      "warn_handles": 1363,
+      "warn_ids": 680
+    },
+    "generatedAt": null,
+    "gapAfterVersion": null,
+    "changes": {
+      "block_handles": {
+        "added": 107,
+        "removed": 52,
+        "net": 55
+      },
+      "block_ids": {
+        "added": 4728,
+        "removed": 4,
+        "net": 4724
+      },
+      "warn_handles": {
+        "added": 0,
+        "removed": 0,
+        "net": 0
+      },
+      "warn_ids": {
+        "added": 89,
+        "removed": 0,
+        "net": 89
+      }
+    }
+  },
+  {
+    "version": 17,
+    "counts": {
+      "block_handles": 70869,
+      "block_ids": 47863,
+      "warn_handles": 1367,
+      "warn_ids": 774
+    },
+    "generatedAt": null,
+    "gapAfterVersion": null,
+    "changes": {
+      "block_handles": {
+        "added": 296,
+        "removed": 229,
+        "net": 67
+      },
+      "block_ids": {
+        "added": 4649,
+        "removed": 2,
+        "net": 4647
+      },
+      "warn_handles": {
+        "added": 4,
+        "removed": 0,
+        "net": 4
+      },
+      "warn_ids": {
+        "added": 94,
+        "removed": 0,
+        "net": 94
+      }
+    }
+  },
+  {
+    "version": 18,
+    "counts": {
+      "block_handles": 70452,
+      "block_ids": 51834,
+      "warn_handles": 1367,
+      "warn_ids": 866
+    },
+    "generatedAt": null,
+    "gapAfterVersion": null,
+    "changes": {
+      "block_handles": {
+        "added": 1049,
+        "removed": 1466,
+        "net": -417
+      },
+      "block_ids": {
+        "added": 4094,
+        "removed": 123,
+        "net": 3971
+      },
+      "warn_handles": {
+        "added": 0,
+        "removed": 0,
+        "net": 0
+      },
+      "warn_ids": {
+        "added": 92,
+        "removed": 0,
+        "net": 92
+      }
+    }
+  },
+  {
+    "version": 19,
+    "counts": {
+      "block_handles": 70558,
+      "block_ids": 56489,
+      "warn_handles": 1374,
+      "warn_ids": 963
+    },
+    "generatedAt": null,
+    "gapAfterVersion": null,
+    "changes": {
+      "block_handles": {
+        "added": 287,
+        "removed": 181,
+        "net": 106
+      },
+      "block_ids": {
+        "added": 4735,
+        "removed": 80,
+        "net": 4655
+      },
+      "warn_handles": {
+        "added": 8,
+        "removed": 1,
+        "net": 7
+      },
+      "warn_ids": {
+        "added": 98,
+        "removed": 1,
+        "net": 97
+      }
+    }
+  },
+  {
+    "version": 20,
+    "counts": {
+      "block_handles": 70467,
+      "block_ids": 61167,
+      "warn_handles": 1374,
+      "warn_ids": 1063
+    },
+    "generatedAt": null,
+    "gapAfterVersion": null,
+    "changes": {
+      "block_handles": {
+        "added": 70,
+        "removed": 161,
+        "net": -91
+      },
+      "block_ids": {
+        "added": 4713,
+        "removed": 35,
+        "net": 4678
+      },
+      "warn_handles": {
+        "added": 0,
+        "removed": 0,
+        "net": 0
+      },
+      "warn_ids": {
+        "added": 100,
+        "removed": 0,
+        "net": 100
+      }
+    }
+  },
+  {
+    "version": 21,
+    "counts": {
+      "block_handles": 70489,
+      "block_ids": 65832,
+      "warn_handles": 1375,
+      "warn_ids": 1158
+    },
+    "generatedAt": null,
+    "gapAfterVersion": null,
+    "changes": {
+      "block_handles": {
+        "added": 107,
+        "removed": 85,
+        "net": 22
+      },
+      "block_ids": {
+        "added": 4704,
+        "removed": 39,
+        "net": 4665
+      },
+      "warn_handles": {
+        "added": 1,
+        "removed": 0,
+        "net": 1
+      },
+      "warn_ids": {
+        "added": 95,
+        "removed": 0,
+        "net": 95
+      }
+    }
+  },
+  {
+    "version": 22,
+    "counts": {
+      "block_handles": 70402,
+      "block_ids": 68775,
+      "warn_handles": 1375,
+      "warn_ids": 1227
+    },
+    "generatedAt": null,
+    "gapAfterVersion": null,
+    "changes": {
+      "block_handles": {
+        "added": 79,
+        "removed": 166,
+        "net": -87
+      },
+      "block_ids": {
+        "added": 3004,
+        "removed": 61,
+        "net": 2943
+      },
+      "warn_handles": {
+        "added": 0,
+        "removed": 0,
+        "net": 0
+      },
+      "warn_ids": {
+        "added": 69,
+        "removed": 0,
+        "net": 69
+      }
+    }
+  },
+  {
+    "version": 23,
+    "counts": {
+      "block_handles": 70444,
+      "block_ids": 68832,
+      "warn_handles": 1379,
+      "warn_ids": 1231
+    },
+    "generatedAt": null,
+    "gapAfterVersion": null,
+    "changes": {
+      "block_handles": {
+        "added": 208,
+        "removed": 166,
+        "net": 42
+      },
+      "block_ids": {
+        "added": 130,
+        "removed": 73,
+        "net": 57
+      },
+      "warn_handles": {
+        "added": 4,
+        "removed": 0,
+        "net": 4
+      },
+      "warn_ids": {
+        "added": 4,
+        "removed": 0,
+        "net": 4
+      }
+    }
+  },
+  {
+    "version": 24,
+    "counts": {
+      "block_handles": 71400,
+      "block_ids": 69731,
+      "warn_handles": 1395,
+      "warn_ids": 1247
+    },
+    "generatedAt": null,
+    "gapAfterVersion": null,
+    "changes": {
+      "block_handles": {
+        "added": 1161,
+        "removed": 205,
+        "net": 956
+      },
+      "block_ids": {
+        "added": 965,
+        "removed": 66,
+        "net": 899
+      },
+      "warn_handles": {
+        "added": 16,
+        "removed": 0,
+        "net": 16
+      },
+      "warn_ids": {
+        "added": 16,
+        "removed": 0,
+        "net": 16
+      }
+    }
+  },
+  {
+    "version": 25,
+    "counts": {
+      "block_handles": 72490,
+      "block_ids": 70827,
+      "warn_handles": 1412,
+      "warn_ids": 1264
+    },
+    "generatedAt": null,
+    "gapAfterVersion": null,
+    "changes": {
+      "block_handles": {
+        "added": 1293,
+        "removed": 203,
+        "net": 1090
+      },
+      "block_ids": {
+        "added": 1116,
+        "removed": 20,
+        "net": 1096
+      },
+      "warn_handles": {
+        "added": 17,
+        "removed": 0,
+        "net": 17
+      },
+      "warn_ids": {
+        "added": 17,
+        "removed": 0,
+        "net": 17
+      }
+    }
+  },
+  {
+    "version": 26,
+    "counts": {
+      "block_handles": 72421,
+      "block_ids": 70824,
+      "warn_handles": 1412,
+      "warn_ids": 1264
+    },
+    "generatedAt": null,
+    "gapAfterVersion": null,
+    "changes": {
+      "block_handles": {
+        "added": 122,
+        "removed": 191,
+        "net": -69
+      },
+      "block_ids": {
+        "added": 18,
+        "removed": 21,
+        "net": -3
+      },
+      "warn_handles": {
+        "added": 0,
+        "removed": 0,
+        "net": 0
+      },
+      "warn_ids": {
+        "added": 0,
+        "removed": 0,
+        "net": 0
+      }
+    }
+  },
+  {
+    "version": 27,
+    "counts": {
+      "block_handles": 72577,
+      "block_ids": 70996,
+      "warn_handles": 1419,
+      "warn_ids": 1270
+    },
+    "generatedAt": null,
+    "gapAfterVersion": null,
+    "changes": {
+      "block_handles": {
+        "added": 279,
+        "removed": 123,
+        "net": 156
+      },
+      "block_ids": {
+        "added": 214,
+        "removed": 42,
+        "net": 172
+      },
+      "warn_handles": {
+        "added": 7,
+        "removed": 0,
+        "net": 7
+      },
+      "warn_ids": {
+        "added": 6,
+        "removed": 0,
+        "net": 6
+      }
+    }
+  },
+  {
+    "version": 28,
+    "counts": {
+      "block_handles": 74050,
+      "block_ids": 72394,
+      "warn_handles": 1451,
+      "warn_ids": 1302
+    },
+    "generatedAt": null,
+    "gapAfterVersion": null,
+    "changes": {
+      "block_handles": {
+        "added": 1589,
+        "removed": 116,
+        "net": 1473
+      },
+      "block_ids": {
+        "added": 1433,
+        "removed": 35,
+        "net": 1398
+      },
+      "warn_handles": {
+        "added": 33,
+        "removed": 1,
+        "net": 32
+      },
+      "warn_ids": {
+        "added": 33,
+        "removed": 1,
+        "net": 32
+      }
+    }
+  },
+  {
+    "version": 29,
+    "counts": {
+      "block_handles": 80135,
+      "block_ids": 77068,
+      "warn_handles": 1489,
+      "warn_ids": 1302
+    },
+    "generatedAt": null,
+    "gapAfterVersion": null,
+    "changes": {
+      "block_handles": {
+        "added": 6172,
+        "removed": 87,
+        "net": 6085
+      },
+      "block_ids": {
+        "added": 4693,
+        "removed": 19,
+        "net": 4674
+      },
+      "warn_handles": {
+        "added": 38,
+        "removed": 0,
+        "net": 38
+      },
+      "warn_ids": {
+        "added": 0,
+        "removed": 0,
+        "net": 0
+      }
+    }
+  },
+  {
+    "version": 30,
+    "counts": {
+      "block_handles": 85454,
+      "block_ids": 81735,
+      "warn_handles": 1515,
+      "warn_ids": 1301
+    },
+    "generatedAt": null,
+    "gapAfterVersion": null,
+    "changes": {
+      "block_handles": {
+        "added": 5395,
+        "removed": 76,
+        "net": 5319
+      },
+      "block_ids": {
+        "added": 4713,
+        "removed": 46,
+        "net": 4667
+      },
+      "warn_handles": {
+        "added": 27,
+        "removed": 1,
+        "net": 26
+      },
+      "warn_ids": {
+        "added": 0,
+        "removed": 1,
+        "net": -1
+      }
+    }
+  },
+  {
+    "version": 31,
+    "counts": {
+      "block_handles": 87169,
+      "block_ids": 84669,
+      "warn_handles": 1522,
+      "warn_ids": 1373
+    },
+    "generatedAt": null,
+    "gapAfterVersion": null,
+    "changes": {
+      "block_handles": {
+        "added": 1840,
+        "removed": 125,
+        "net": 1715
+      },
+      "block_ids": {
+        "added": 3051,
+        "removed": 117,
+        "net": 2934
+      },
+      "warn_handles": {
+        "added": 7,
+        "removed": 0,
+        "net": 7
+      },
+      "warn_ids": {
+        "added": 72,
+        "removed": 0,
+        "net": 72
+      }
+    }
+  },
+  {
+    "version": 32,
+    "counts": {
+      "block_handles": 88233,
+      "block_ids": 85701,
+      "warn_handles": 1531,
+      "warn_ids": 1382
+    },
+    "generatedAt": null,
+    "gapAfterVersion": null,
+    "changes": {
+      "block_handles": {
+        "added": 1232,
+        "removed": 168,
+        "net": 1064
+      },
+      "block_ids": {
+        "added": 1129,
+        "removed": 97,
+        "net": 1032
+      },
+      "warn_handles": {
+        "added": 9,
+        "removed": 0,
+        "net": 9
+      },
+      "warn_ids": {
+        "added": 9,
+        "removed": 0,
+        "net": 9
+      }
+    }
+  },
+  {
+    "version": 33,
+    "counts": {
+      "block_handles": 88330,
+      "block_ids": 85685,
+      "warn_handles": 1530,
+      "warn_ids": 1381
+    },
+    "generatedAt": null,
+    "gapAfterVersion": null,
+    "changes": {
+      "block_handles": {
+        "added": 166,
+        "removed": 69,
+        "net": 97
+      },
+      "block_ids": {
+        "added": 32,
+        "removed": 48,
+        "net": -16
+      },
+      "warn_handles": {
+        "added": 0,
+        "removed": 1,
+        "net": -1
+      },
+      "warn_ids": {
+        "added": 0,
+        "removed": 1,
+        "net": -1
+      }
+    }
+  },
+  {
+    "version": 34,
+    "counts": {
+      "block_handles": 87386,
+      "block_ids": 85615,
+      "warn_handles": 1530,
+      "warn_ids": 1381
+    },
+    "generatedAt": null,
+    "gapAfterVersion": null,
+    "changes": {
+      "block_handles": {
+        "added": 136,
+        "removed": 1080,
+        "net": -944
+      },
+      "block_ids": {
+        "added": 0,
+        "removed": 70,
+        "net": -70
+      },
+      "warn_handles": {
+        "added": 0,
+        "removed": 0,
+        "net": 0
+      },
+      "warn_ids": {
+        "added": 0,
+        "removed": 0,
+        "net": 0
+      }
+    }
+  },
+  {
+    "version": 35,
+    "counts": {
+      "block_handles": 88179,
+      "block_ids": 86366,
+      "warn_handles": 1397,
+      "warn_ids": 1377
+    },
+    "generatedAt": null,
+    "gapAfterVersion": null,
+    "changes": {
+      "block_handles": {
+        "added": 876,
+        "removed": 83,
+        "net": 793
+      },
+      "block_ids": {
+        "added": 763,
+        "removed": 12,
+        "net": 751
+      },
+      "warn_handles": {
+        "added": 8,
+        "removed": 141,
+        "net": -133
+      },
+      "warn_ids": {
+        "added": 8,
+        "removed": 12,
+        "net": -4
+      }
+    }
+  },
+  {
+    "version": 36,
+    "counts": {
+      "block_handles": 88714,
+      "block_ids": 86879,
+      "warn_handles": 1390,
+      "warn_ids": 1384
+    },
+    "generatedAt": null,
+    "gapAfterVersion": null,
+    "changes": {
+      "block_handles": {
+        "added": 575,
+        "removed": 40,
+        "net": 535
+      },
+      "block_ids": {
+        "added": 539,
+        "removed": 26,
+        "net": 513
+      },
+      "warn_handles": {
+        "added": 13,
+        "removed": 20,
+        "net": -7
+      },
+      "warn_ids": {
+        "added": 13,
+        "removed": 6,
+        "net": 7
+      }
+    }
+  },
+  {
+    "version": 37,
+    "counts": {
+      "block_handles": 88880,
+      "block_ids": 87085,
+      "warn_handles": 1412,
+      "warn_ids": 1389
+    },
+    "generatedAt": null,
+    "gapAfterVersion": null,
+    "changes": {
+      "block_handles": {
+        "added": 365,
+        "removed": 199,
+        "net": 166
+      },
+      "block_ids": {
+        "added": 254,
+        "removed": 48,
+        "net": 206
+      },
+      "warn_handles": {
+        "added": 22,
+        "removed": 0,
+        "net": 22
+      },
+      "warn_ids": {
+        "added": 5,
+        "removed": 0,
+        "net": 5
+      }
+    }
+  },
+  {
+    "version": 38,
+    "counts": {
+      "block_handles": 89651,
+      "block_ids": 87848,
+      "warn_handles": 1450,
+      "warn_ids": 1426
+    },
+    "generatedAt": null,
+    "gapAfterVersion": null,
+    "changes": {
+      "block_handles": {
+        "added": 955,
+        "removed": 184,
+        "net": 771
+      },
+      "block_ids": {
+        "added": 870,
+        "removed": 107,
+        "net": 763
+      },
+      "warn_handles": {
+        "added": 39,
+        "removed": 1,
+        "net": 38
+      },
+      "warn_ids": {
+        "added": 39,
+        "removed": 2,
+        "net": 37
+      }
+    }
+  },
+  {
+    "version": 39,
+    "counts": {
+      "block_handles": 89719,
+      "block_ids": 87883,
+      "warn_handles": 1461,
+      "warn_ids": 1432
+    },
+    "generatedAt": null,
+    "gapAfterVersion": null,
+    "changes": {
+      "block_handles": {
+        "added": 238,
+        "removed": 170,
+        "net": 68
+      },
+      "block_ids": {
+        "added": 140,
+        "removed": 105,
+        "net": 35
+      },
+      "warn_handles": {
+        "added": 14,
+        "removed": 3,
+        "net": 11
+      },
+      "warn_ids": {
+        "added": 7,
+        "removed": 1,
+        "net": 6
+      }
+    }
+  },
+  {
+    "version": 40,
+    "counts": {
+      "block_handles": 91789,
+      "block_ids": 89967,
+      "warn_handles": 1477,
+      "warn_ids": 1448
+    },
+    "generatedAt": null,
+    "gapAfterVersion": null,
+    "changes": {
+      "block_handles": {
+        "added": 2271,
+        "removed": 201,
+        "net": 2070
+      },
+      "block_ids": {
+        "added": 2190,
+        "removed": 106,
+        "net": 2084
+      },
+      "warn_handles": {
+        "added": 16,
+        "removed": 0,
+        "net": 16
+      },
+      "warn_ids": {
+        "added": 16,
+        "removed": 0,
+        "net": 16
+      }
+    }
+  },
+  {
+    "version": 41,
+    "counts": {
+      "block_handles": 92133,
+      "block_ids": 90338,
+      "warn_handles": 1486,
+      "warn_ids": 1457
+    },
+    "generatedAt": null,
+    "gapAfterVersion": null,
+    "changes": {
+      "block_handles": {
+        "added": 509,
+        "removed": 165,
+        "net": 344
+      },
+      "block_ids": {
+        "added": 413,
+        "removed": 42,
+        "net": 371
+      },
+      "warn_handles": {
+        "added": 9,
+        "removed": 0,
+        "net": 9
+      },
+      "warn_ids": {
+        "added": 9,
+        "removed": 0,
+        "net": 9
+      }
+    }
+  },
+  {
+    "version": 42,
+    "counts": {
+      "block_handles": 92560,
+      "block_ids": 90694,
+      "warn_handles": 1495,
+      "warn_ids": 1466
+    },
+    "generatedAt": null,
+    "gapAfterVersion": null,
+    "changes": {
+      "block_handles": {
+        "added": 551,
+        "removed": 124,
+        "net": 427
+      },
+      "block_ids": {
+        "added": 402,
+        "removed": 46,
+        "net": 356
+      },
+      "warn_handles": {
+        "added": 9,
+        "removed": 0,
+        "net": 9
+      },
+      "warn_ids": {
+        "added": 9,
+        "removed": 0,
+        "net": 9
+      }
+    }
+  },
+  {
+    "version": 43,
+    "counts": {
+      "block_handles": 92535,
+      "block_ids": 90632,
+      "warn_handles": 1495,
+      "warn_ids": 1466
+    },
+    "generatedAt": null,
+    "gapAfterVersion": null,
+    "changes": {
+      "block_handles": {
+        "added": 104,
+        "removed": 129,
+        "net": -25
+      },
+      "block_ids": {
+        "added": 9,
+        "removed": 71,
+        "net": -62
+      },
+      "warn_handles": {
+        "added": 0,
+        "removed": 0,
+        "net": 0
+      },
+      "warn_ids": {
+        "added": 0,
+        "removed": 0,
+        "net": 0
+      }
+    }
+  },
+  {
+    "version": 44,
+    "counts": {
+      "block_handles": 92439,
+      "block_ids": 90554,
+      "warn_handles": 1495,
+      "warn_ids": 1466
+    },
+    "generatedAt": "2026-12-25T10:47:17Z",
+    "gapAfterVersion": null,
+    "changes": {
+      "block_handles": {
+        "added": 97,
+        "removed": 193,
+        "net": -96
+      },
+      "block_ids": {
+        "added": 3,
+        "removed": 81,
+        "net": -78
+      },
+      "warn_handles": {
+        "added": 0,
+        "removed": 0,
+        "net": 0
+      },
+      "warn_ids": {
+        "added": 0,
+        "removed": 0,
+        "net": 0
+      }
+    }
+  }
+]
