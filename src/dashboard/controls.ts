@@ -1,3 +1,4 @@
+import { trends } from './trends.ts'
 import { scaleLinear } from 'd3-scale'
 import type { Row } from '../data/history.ts'
 
@@ -10,12 +11,14 @@ const labels = {
   block_ids: tr ? 'Engellenen kanal kimlikleri' : 'Blocklisted channel IDs',
   warn_ids: tr ? 'Uyarı alan kanal kimlikleri' : 'Warnlisted channel IDs',
 }
-const rows: Row[] = JSON.parse(document.querySelector<HTMLElement>('.workspace')!.dataset.rows!)
+const archive: Row[] = JSON.parse(document.querySelector<HTMLElement>('.workspace')!.dataset.rows!)
 const slider = el('slider') as HTMLInputElement
 const table = Array.from(document.querySelectorAll<HTMLTableRowElement>('tbody tr')).reverse()
 const format = (n: number) => n.toLocaleString(lang)
 const signed = (n: number) => (n > 0 ? '+' : '') + format(n)
-const end = rows.length - 1
+let rows = archive
+let limit = 0
+let end = rows.length - 1
 let selected = end
 let key: keyof typeof labels = 'block_handles'
 let expanded = false
@@ -58,7 +61,7 @@ function chart() {
 function show(index: number) {
   selected = Math.min(end, Math.max(0, index))
   const row = rows[selected]
-  const delta = row.changes?.[key]
+  const delta = selected === 0 ? null : row.changes?.[key]
   const total = format(row.counts[key])
   slider.value = String(selected)
   slider.setAttribute('aria-valuetext', 'v' + row.version + ', ' + total)
@@ -82,7 +85,7 @@ function show(index: number) {
   el('cursor').style.setProperty('--point', y(row.counts[key]) * 100 + '%')
   const values = delta ? [format(delta.added), format(delta.removed), signed(delta.net)] : []
   document.querySelectorAll('dd').forEach((cell, i) => (cell.textContent = values[i] ?? '—'))
-  const bars = rows.slice(start, selected + 1).map((r) => r.changes?.[key])
+  const bars = rows.slice(start, selected + 1).map((r, i) => (start + i === 0 ? null : r.changes?.[key]))
   const max = Math.max(1, ...bars.flatMap((d) => (d ? [d.added, d.removed] : [])))
   el('bars').innerHTML = bars
     .map(
@@ -92,13 +95,61 @@ function show(index: number) {
     .join('')
 }
 
+function updateWindow() {
+  const series = trends(archive, key, limit)
+  rows = series.rows
+  end = rows.length - 1
+  slider.max = String(end)
+  selected = end
+  el('span-label').textContent = 'v' + rows[0].version + '–v' + rows[end].version
+  el('period-net').textContent = series.net === null ? '—' : signed(series.net)
+  const [group, unit] = key.split('_')
+  for (const name of ['rise', 'drop'] as const) {
+    const link = el(name) as HTMLAnchorElement
+    const peak = series[name]
+    link.querySelector('b')!.textContent = peak ? signed(peak.net) : '—'
+    link.querySelector('small')!.textContent = peak
+      ? 'v' + (peak.version - 1) + ' → v' + peak.version
+      : ''
+    const delta = peak && rows.find((row) => row.version === peak.version)!.changes![key]
+    link.querySelector('em')!.textContent = delta
+      ? name === 'rise'
+        ? format(delta.added) + (tr ? ' eklenen kayıt' : ' entries added')
+        : format(delta.removed) + (tr ? ' çıkarılan kayıt' : ' entries removed')
+      : ''
+    if (peak)
+      link.href =
+        '#compare?' +
+        new URLSearchParams({
+          from: String(peak.version - 1),
+          to: String(peak.version),
+          unit,
+          flow: group + (name === 'rise' ? '-in' : '-out'),
+        })
+    else link.removeAttribute('href')
+  }
+  chart()
+  show(selected)
+}
+const periods = document.querySelectorAll<HTMLButtonElement>('[data-period]')
+const available = archive.length - archive.findLastIndex((r) => !r.changes)
+for (const button of periods) {
+  const length = Number(button.dataset.period)
+  button.hidden = length >= available
+  button.onclick = () => {
+    limit = length
+    periods.forEach((b) => b.setAttribute('aria-pressed', String(button === b)))
+    updateWindow()
+  }
+}
+
 function render() {
   const active = (name: string) =>
     document.querySelector<HTMLElement>(`[data-${name}][aria-pressed=true]`)!.dataset[name]
   key = (active('list') + '_' + active('unit')) as keyof typeof labels
   el('series').textContent = labels[key]
   table.forEach((line, i) => {
-    const row = rows[i]
+    const row = archive[i]
     const delta = row.changes?.[key]
     const values = [
       format(row.counts[key]),
@@ -107,11 +158,10 @@ function render() {
       delta && signed(delta.net),
     ]
     values.forEach((v, j) => (line.cells[j + 1].textContent = v || '—'))
-    line.hidden = !expanded && end - i >= 5
+    line.hidden = !expanded && archive.length - i > 5
   })
-  el('more').hidden = rows.length <= 5
-  chart()
-  show(selected)
+  el('more').hidden = archive.length <= 5
+  updateWindow()
 }
 document.querySelectorAll<HTMLButtonElement>('[data-unit], [data-list]').forEach((button) => {
   button.onclick = () => {
@@ -134,7 +184,7 @@ el('more').onclick = () => {
     : tr
       ? 'Tüm sürümler'
       : 'Show all releases'
-  render()
+  table.forEach((line, i) => (line.hidden = !expanded && archive.length - i > 5))
 }
 el('theme').onclick = () => {
   const root = document.documentElement
