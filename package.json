@@ -9,12 +9,23 @@
     "sync": "node scripts/sync.ts",
     "test": "vitest run",
     "typecheck": "tsc --noEmit",
-    "archive": "node scripts/archive.ts"
+    "archive": "node scripts/archive.ts",
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "check": "astro check"
   },
   "dependencies": {
+    "@fontsource-variable/ibm-plex-sans": "^6.0.0",
+    "@fontsource-variable/manrope": "^6.0.0",
+    "@lucide/astro": "^1.96.0",
+    "astro": "^7.5.3",
+    "d3-scale": "^4.0.3",
     "zod": "^4.6.7"
   },
   "devDependencies": {
+    "@astrojs/check": "^0.9.12",
+    "@types/d3-scale": "^4.0.9",
     "@types/node": "^24.19.5",
     "typescript": "^6.0.3",
     "vitest": "^4.1.12"

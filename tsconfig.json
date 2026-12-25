@@ -1,13 +1,14 @@
 {
   "compilerOptions": {
     "target": "ES2025",
-    "module": "NodeNext",
+    "module": "ESNext",
+    "moduleResolution": "Bundler",
     "strict": true,
     "allowImportingTsExtensions": true,
     "erasableSyntaxOnly": true,
     "noEmit": true,
-    "types": ["node"],
+    "types": ["node", "astro/client"],
     "skipLibCheck": true
   },
-  "include": ["src", "scripts", "tests"]
+  "include": ["src", "scripts", "tests", ".astro/types.d.ts"]
 }

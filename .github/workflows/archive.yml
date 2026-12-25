@@ -14,6 +14,8 @@ concurrency:
 
 jobs:
   archive:
+    outputs:
+      changed: ${{ steps.publish.outputs.changed }}
     if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     timeout-minutes: 10
@@ -34,6 +36,7 @@ jobs:
           path: .cache/archive
       - run: npm run archive
       - name: Commit only verified changes
+        id: publish
         working-directory: .cache/archive
         run: |
           git add --all
@@ -45,3 +48,12 @@ jobs:
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
           git commit -m "data: archive verified AiSList release"
           git push origin HEAD:data
+          echo "changed=true" >> "$GITHUB_OUTPUT"
+  pages:
+    needs: archive
+    if: needs.archive.outputs.changed == 'true'
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    uses: ./.github/workflows/pages.yml
