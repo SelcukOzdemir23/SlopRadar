@@ -1,7 +1,23 @@
 # SlopRadar
 
 An open-source explorer for changes to community-maintained YouTube channel lists.
-SlopRadar is a working title. The project is in specification development.
+SlopRadar is a working title. The first release verifies the latest AiSList snapshot locally.
+
+## Local verification
+
+With Node.js 24 or newer, run the following commands from the project root.
+
+```sh
+npm ci
+npm run typecheck
+npm test
+npm run sync
+```
+
+Only the sync step contacts Flow. It saves the verified list under
+`.cache/aislist.json` and skips the snapshot download on a healthy repeat.
+Run one sync at a time. The cache is excluded from Git. See the
+[update contract](specs/001-verified-data-pipeline/contracts/update.md).
 
 ## Roadmap
 
