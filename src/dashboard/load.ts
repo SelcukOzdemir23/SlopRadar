@@ -5,7 +5,7 @@ import { keys, parseHistory } from './model.ts'
 const read = (name: string) => JSON.parse(readFileSync('.cache/archive/' + name + '.json', 'utf8'))
 const latest = read('latest')
 const { manifest } = verifyManifest(latest.envelope, flowKey)
-verifySnapshot(Buffer.from(latest.snapshotBase64, 'base64'), manifest)
+export const snapshot = verifySnapshot(Buffer.from(latest.snapshotBase64, 'base64'), manifest)
 export const rows = parseHistory(read('history'))
 export const last = rows[rows.length - 1]
 if (

@@ -17,6 +17,7 @@ import {
 import '@fontsource-variable/manrope'
 import '@fontsource-variable/ibm-plex-sans'
 import '../styles/site.css'
+import Explorer from './Explorer.astro'
 import { rows, last, source } from '../dashboard/load.ts'
 interface Props {
   lang: 'tr' | 'en'
@@ -33,7 +34,7 @@ const date = new Date(last.generatedAt!).toLocaleDateString(lang, {
 })
 const labels = [t('Added', 'Eklenen'), t('Removed', 'Çıkarılan'), t('Net change', 'Net fark')]
 const count = (n: number) => n.toLocaleString(lang)
-const title = t('YouTube list overview', 'YouTube listelerine bakış')
+const title = t('Check a YouTube channel', 'YouTube kanalı sorgula')
 ---
 
 <!doctype html>
@@ -94,8 +95,8 @@ const title = t('YouTube list overview', 'YouTube listelerine bakış')
           <h1>{title}</h1>
           <p>
             {t(
-              'Tracking changes to AiSList, a community list of YouTube channels flagged for AI content.',
-              'Yapay zekâ içeriği nedeniyle topluluğun AiSList’e eklediği YouTube kanallarını takip edin.',
+              'See if AiSList flags a channel for AI content and how its status has changed.',
+              'Kanalın yapay zekâ içeriği nedeniyle AiSList’e eklenip eklenmediğini ve geçmişini gör.',
             )}
           </p>
         </div>
@@ -109,6 +110,7 @@ const title = t('YouTube list overview', 'YouTube listelerine bakış')
           </time>
         </div>
       </div>
+      <Explorer lang={lang} />
       <div class="filters">
         <div class="tabs">
           <button aria-pressed="true" data-list="block">
