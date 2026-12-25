@@ -4,8 +4,6 @@
 .comparing nav a[href='#compare'] {
   color: var(--accent);
 }
-.discover,
-.discover-link,
 .cmp-head button,
 #compare h2,
 .cmp-tools,
@@ -16,27 +14,6 @@
   display: flex;
   align-items: center;
   gap: 10px;
-}
-.discover {
-  background: var(--tint);
-  color: var(--accent);
-  padding: 16px 20px;
-  border-radius: 10px;
-  margin: -12px 0 30px;
-  font-size: 15px;
-}
-.discover b {
-  color: var(--ink);
-  font-weight: 550;
-  padding-left: 12px;
-  border-left: 1px solid var(--accent);
-}
-.discover-link {
-  margin-left: auto;
-  font-weight: 600;
-}
-.discover:hover .discover-link {
-  text-decoration: underline;
 }
 #compare {
   --gold: #f6c27c;
@@ -329,14 +306,6 @@
     grid-template-columns: minmax(0, 1fr) 22% 22% 14px;
     gap: 4px;
   }
-  .discover {
-    margin: 0 0 12px;
-    padding: 12px;
-    font-size: 13px;
-  }
-  .discover b {
-    display: none;
-  }
   .cmp-tools {
     gap: 5px;
   }
@@ -365,29 +334,4 @@
 }
 #compare details a:hover {
   text-decoration: underline;
-}
-.delta-pair {
-  font-weight: 600;
-  word-spacing: 7px;
-}
-.delta-pair span {
-  color: var(--red);
-}
-@media (max-width: 800px) {
-  .delta-pair {
-    display: none;
-  }
-}
-@media (min-width: 801px) and (max-width: 950px) {
-  .discover {
-    font-size: 13px;
-    padding: 14px 10px;
-  }
-}
-@media (max-width: 350px) {
-  .discover {
-    font-size: 12px;
-    gap: 5px;
-    padding: 10px;
-  }
 }

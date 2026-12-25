@@ -1,0 +1,299 @@
+.mast {
+  display: grid;
+  grid-template-columns: minmax(0, 1.42fr) minmax(350px, 1fr);
+  gap: 5%;
+  align-items: center;
+  margin: 44px 0 36px;
+}
+.mast .status {
+  display: flex;
+  gap: 15px;
+  align-items: center;
+  margin-bottom: 13px;
+  flex-wrap: wrap;
+}
+.mast time {
+  margin: 0;
+}
+.mast h1 {
+  font-size: clamp(32px, 3.45vw, 50px);
+  line-height: 1.13;
+  letter-spacing: -0.055em;
+}
+#home .mast .explorer {
+  margin: 22px 0 0;
+  padding: 0;
+  border: none;
+}
+.discover {
+  display: grid;
+  grid-template-columns: 1.1fr 1fr;
+  align-items: center;
+  gap: 5%;
+  color: var(--ink);
+}
+.dial {
+  position: relative;
+  display: grid;
+  place-items: center;
+}
+.dial svg {
+  width: 100%;
+  fill: none;
+  transform: rotate(-90deg);
+}
+.dial div {
+  position: absolute;
+  text-align: center;
+}
+.dial strong {
+  display: block;
+  font-size: clamp(25px, 2.8vw, 40px);
+  font-weight: 800;
+}
+.dial small {
+  color: var(--muted);
+}
+.pulse-text h2 {
+  font-size: 16px;
+  margin-bottom: 12px;
+}
+.pulse-text div {
+  display: flex;
+  justify-content: space-between;
+  border-top: 1px solid var(--rule);
+  padding: 9px 0;
+  font-size: 14px;
+  color: var(--muted);
+}
+.pulse-text b {
+  color: var(--accent);
+  font-size: 16px;
+}
+.pulse-text div:nth-of-type(2) b {
+  color: var(--red);
+}
+.pulse-text > span {
+  display: flex;
+  gap: 7px;
+  align-items: center;
+  margin-top: 9px;
+  color: var(--accent);
+  font-size: 14px;
+  font-weight: 600;
+}
+.discover:hover .pulse-text > span {
+  text-decoration: underline;
+}
+#trends {
+  padding-top: 26px;
+  border-top: 1px solid var(--rule);
+}
+.trend-heading,
+.period {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.trend-heading {
+  margin-bottom: 20px;
+}
+.trend-heading h2 {
+  font: 750 26px var(--display);
+  letter-spacing: -0.04em;
+}
+.period {
+  gap: 6px;
+}
+.period button {
+  font-size: 14px;
+  min-height: 36px;
+  padding: 0 14px;
+  color: var(--muted);
+  border-radius: 8px;
+}
+.period [aria-pressed='true'] {
+  color: var(--accent);
+  background: var(--tint);
+  font-weight: 600;
+}
+.insights {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  border-bottom: 1px solid var(--rule);
+  margin-top: 22px;
+  padding-bottom: 24px;
+}
+.insights > * {
+  padding: 4px 24px;
+  position: relative;
+}
+.insights > * + * {
+  border-left: 1px solid var(--rule);
+}
+.insights span {
+  display: block;
+  color: var(--muted);
+  margin-bottom: 6px;
+  font-size: 14px;
+}
+.insights b {
+  font: 720 24px var(--display);
+  letter-spacing: -0.03em;
+}
+.insights small {
+  margin-left: 12px;
+  color: var(--muted);
+}
+.insights svg {
+  position: absolute;
+  right: 16px;
+  top: 6px;
+}
+.insights a:not([href]) svg {
+  display: none;
+}
+.insights a[href]:hover small {
+  text-decoration: underline;
+  color: var(--ink);
+}
+#rise[href] {
+  color: var(--accent);
+}
+#drop[href] {
+  color: var(--red);
+}
+#compare #flow-chip {
+  margin-bottom: 12px;
+  color: var(--accent);
+  background: var(--tint);
+}
+@media (max-width: 960px) {
+  .mast {
+    gap: 3%;
+    grid-template-columns: minmax(0, 1fr) 320px;
+  }
+  .insights > * {
+    padding: 4px 12px;
+  }
+  .insights small {
+    margin-left: 7px;
+  }
+}
+@media (max-width: 800px) {
+  .mast {
+    display: block;
+    margin: 26px 0;
+  }
+  .discover {
+    margin: 16px auto 0;
+    grid-template-columns: 120px 1fr;
+    gap: 20px;
+    background: var(--panel);
+    padding: 16px;
+    border-radius: 14px;
+  }
+  .pulse-text h2 {
+    font-size: 14px;
+    margin-bottom: 7px;
+  }
+  .pulse-text div {
+    padding: 4px 0;
+    font-size: 13px;
+  }
+  .pulse-text div b {
+    font-size: 14px;
+  }
+  .mast .status {
+    gap: 10px;
+  }
+  .dial small {
+    font-size: 12px;
+  }
+  .trend-heading h2 {
+    font-size: 21px;
+  }
+  .period button {
+    font-size: 13px;
+    padding: 0 8px;
+  }
+  .insights {
+    grid-template-columns: 1fr 1fr;
+    row-gap: 15px;
+  }
+  .insights > div {
+    grid-column: 1/-1;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .insights span {
+    margin: 0;
+  }
+  .insights a:nth-child(2) {
+    border: 0;
+  }
+  .insights a small {
+    display: block;
+    margin: 4px 0;
+  }
+  .insights a b {
+    font-size: 20px;
+  }
+  .insights svg {
+    right: 5px;
+    width: 14px;
+  }
+}
+@media (max-width: 520px) {
+  .mast h1 {
+    font-size: clamp(26px, 8.5vw, 36px);
+  }
+  .trend-heading {
+    align-items: start;
+    flex-direction: column;
+    gap: 10px;
+    margin-bottom: 12px;
+  }
+  .period {
+    width: 100%;
+    border-bottom: 1px solid var(--rule);
+    padding-bottom: 12px;
+  }
+  .period button {
+    flex: 1;
+  }
+  .discover {
+    grid-template-columns: 36% 1fr;
+    gap: 15px;
+    padding: 12px;
+  }
+  .pulse-text > span {
+    font-size: 13px;
+    margin-top: 5px;
+  }
+  .insights > * {
+    padding: 4px 6px;
+  }
+  .insights span {
+    font-size: 12px;
+  }
+  .insights svg {
+    top: 24px;
+  }
+}
+.insights em {
+  display: block;
+  margin-top: 6px;
+  font-size: 14px;
+  font-style: normal;
+  font-weight: 500;
+}
+.mast:not(:has(.discover)) {
+  grid-template-columns: 1fr;
+}
+@media (max-width: 520px) {
+  .insights em {
+    font-size: 12px;
+  }
+}

@@ -1,3 +1,4 @@
+import { directions, flowMatches, type Flow } from '../dashboard/trends.ts'
 import { compare, downloadText, type Change, type Unit } from './model.ts'
 import { loadIndex } from '../explorer/index.ts'
 import { lookup, type Index } from '../explorer/lookup.ts'
@@ -20,6 +21,19 @@ let changes: Change[] = []
 let matches: Change[] = []
 let unit: Unit = 'handles'
 let filter = 'all'
+let flow: Flow | undefined
+const chip = el('flow-chip')
+const directionLabels = {
+  'block-in': t('Entered blocklist', 'Engel listesine girenler'),
+  'block-out': t('Left blocklist', 'Engel listesinden çıkanlar'),
+  'warn-in': t('Entered warnlist', 'Uyarı listesine girenler'),
+  'warn-out': t('Left warnlist', 'Uyarı listesinden çıkanlar'),
+}
+chip.onclick = () => {
+  flow = undefined
+  refresh()
+  query.focus()
+}
 let page = 0
 const size = 10
 const number = (value: number) => value.toLocaleString(document.documentElement.lang)
@@ -84,7 +98,19 @@ function refresh(recalculate = true) {
   notice.textContent = ''
   for (const option of to.options) option.disabled = +option.value <= +from.value
   if (+to.value <= +from.value) to.value = String(+from.value + 1)
-  if (recalculate) changes = compare(data, +from.value, +to.value, unit)
+  if (recalculate) {
+    changes = compare(data, +from.value, +to.value, unit)
+    const direction = flow
+    chip.hidden = !direction
+    if (direction) {
+      changes = changes.filter((c) => flowMatches(c, direction))
+      chip.textContent = directionLabels[direction] + ' ×'
+      chip.setAttribute(
+        'aria-label',
+        t('Remove filter ', 'Filtreyi kaldır ') + directionLabels[direction],
+      )
+    }
+  }
   for (const button of units) button.setAttribute('aria-pressed', String(unit === button.dataset.kind))
   const totals = { all: changes.length, added: 0, removed: 0, moved: 0 }
   for (const change of changes) totals[change.type]++
@@ -99,7 +125,9 @@ function refresh(recalculate = true) {
     unit === 'handles' ? t('Handle', 'Kullanıcı adı') : t('Channel ID', 'Kanal kimliği')
   el('before').textContent = 'v' + from.value
   el('after').textContent = 'v' + to.value
-  const hash = '#compare?' + new URLSearchParams({ from: from.value, to: to.value, unit, filter })
+  const hash =
+    '#compare?' +
+    new URLSearchParams({ from: from.value, to: to.value, unit, filter, ...(flow ? { flow } : {}) })
   history.replaceState(null, '', hash)
   document.querySelector<HTMLAnchorElement>('.tools a')!.hash = hash
   search()
@@ -142,6 +170,7 @@ async function route() {
       Number.isInteger(a) && Number.isInteger(b) && a >= data.start && b <= data.version && a < b
     from.value = String(valid ? a : data.version - 1)
     to.value = String(valid ? b : data.version)
+    flow = valid ? directions.find((d) => d === args.get('flow')) : undefined
     unit = args.get('unit') === 'ids' ? 'ids' : 'handles'
     filter =
       Array.from(filters).find((btn) => btn.dataset.filter === args.get('filter'))?.dataset.filter ??
