@@ -1,0 +1,145 @@
+---
+import {
+  ArrowRight,
+  Copy,
+  Search,
+  GitCompareArrows,
+  Download,
+  ChevronLeft,
+  ChevronRight,
+} from '@lucide/astro'
+import { last, rows } from '../dashboard/load.ts'
+import '../styles/compare.css'
+interface Props {
+  lang: 'tr' | 'en'
+}
+const { lang } = Astro.props
+const t = (en: string, tr: string) => (lang === 'tr' ? tr : en)
+const releases = rows.slice(rows.findLastIndex((row) => !row.changes))
+const categories = [
+  ['all', 'All changes', 'Tüm farklar'],
+  ['added', 'Added', 'Eklenen'],
+  ['removed', 'Removed', 'Çıkarılan'],
+  ['moved', 'List transfers', 'Liste değiştiren'],
+]
+---
+
+<section id="compare" hidden>
+  <div class="spread cmp-head">
+    <div>
+      <h1 tabindex="-1" id="cmp-title">
+        {t('Compare releases', 'Sürümleri karşılaştır')}
+      </h1>
+      <p>
+        {t(
+          'See which entries changed between two AiSList releases.',
+          'İki AiSList sürümü arasında durumu değişen kayıtları incele.',
+        )}
+      </p>
+    </div>
+    <button id="copy-range">
+      <Copy size={17} aria-hidden="true" />
+      {t('Copy link', 'Bağlantıyı kopyala')}
+    </button>
+  </div>
+  <div id="cmp-notice" role="status"></div>
+  <div id="cmp-grid" hidden>
+    <aside>
+      <h2>
+        <GitCompareArrows size={19} aria-hidden="true" />
+        {t('Release range', 'Sürüm aralığı')}
+      </h2>
+      <div class="bounds">
+        <label>
+          {t('From', 'Başlangıç')}
+          <select id="from">
+            {releases.slice(0, -1).map((row) => (
+              <option value={row.version} selected={row.version === last.version - 1}>
+                v{row.version}
+              </option>
+            ))}
+          </select>
+        </label>
+        <ArrowRight size={17} aria-hidden="true" />
+        <label>
+          {t('To', 'Bitiş')}
+          <select id="to">
+            {releases.slice(1).map((row) => (
+              <option value={row.version} selected={row.version === last.version}>
+                v{row.version}
+              </option>
+            ))}
+          </select>
+        </label>
+      </div>
+      <div class="cmp-units">
+        {[
+          ['handles', 'Handles', 'Kullanıcı adı'],
+          ['ids', 'Channel IDs', 'Kanal kimliği'],
+        ].map(([key, en, tr]) => (
+          <button data-kind={key}>{t(en, tr)}</button>
+        ))}
+      </div>
+      <div class="spectrum" aria-hidden="true">
+        <i></i>
+        <i></i>
+        <i></i>
+      </div>
+      <div class="categories">
+        {categories.map(([key, en, tr]) => (
+          <button data-filter={key}>
+            <span>{t(en, tr)}</span>
+            <b></b>
+          </button>
+        ))}
+      </div>
+      <p>
+        {t(
+          'Only net changes are shown. Entries that returned to their original status are omitted.',
+          'Başlangıçtaki durumuna dönen kayıtlar farklara dahil edilmez.',
+        )}
+      </p>
+    </aside>
+    <div class="results">
+      <div class="cmp-tools">
+        <label>
+          <Search size={18} aria-hidden="true" />
+          <input
+            id="narrow"
+            type="search"
+            aria-label={t('Search changes', 'Farklarda ara')}
+            placeholder={t('Search changes…', 'Farklarda ara…')}
+            autocomplete="off"
+            spellcheck="false"
+          />
+        </label>
+        <button id="csv">
+          <Download size={15} aria-hidden="true" />
+          CSV
+        </button>
+        <button id="json">
+          <Download size={15} aria-hidden="true" />
+          JSON
+        </button>
+      </div>
+      <div class="cmp-row headings">
+        <span id="column"></span>
+        <span id="before"></span>
+        <span id="after"></span>
+      </div>
+      <div id="diff-list"></div>
+      <div class="spread pager">
+        <span id="amount" role="status"></span>
+        <div>
+          <button id="back" aria-label={t('Previous page', 'Önceki sayfa')}>
+            <ChevronLeft size={17} aria-hidden="true" />
+          </button>
+          <button id="forward" aria-label={t('Next page', 'Sonraki sayfa')}>
+            <ChevronRight size={17} aria-hidden="true" />
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+<script src="../compare/view.ts"></script>

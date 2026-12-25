@@ -1,3 +1,4 @@
+import { loadIndex } from './index.ts'
 import { parseChannel, lookup, type Index } from './lookup.ts'
 const form = document.querySelector<HTMLFormElement>('#lookup')!
 const input = document.querySelector<HTMLInputElement>('#channel')!
@@ -14,7 +15,7 @@ const actions = {
   warn: t('Added to warnlist', 'Uyarı listesine eklendi'),
   absent: t('Removed from list', 'Listeden çıkarıldı'),
 }
-let cache: Promise<Index> | undefined
+
 let request = 0
 function clear() {
   request++
@@ -72,18 +73,7 @@ async function search(example = false) {
   }
   output.textContent = t('Loading the local search index…', 'Arama dizini indiriliyor…')
   try {
-    cache ??= fetch(form.dataset.url!, { signal: AbortSignal.timeout(45000) })
-      .then(async (response) => {
-        if (!response.ok) throw Error()
-        const data: Index = await response.json()
-        if (data.version !== Number(form.dataset.version)) throw Error()
-        return data
-      })
-      .catch((error) => {
-        cache = undefined
-        throw error
-      })
-    const data = await cache
+    const data = await loadIndex()
     if (ticket !== request) return
     if (example) {
       const choices = data.examples?.length

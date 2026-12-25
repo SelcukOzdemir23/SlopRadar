@@ -16,3 +16,10 @@ and narrow screens. List status always belongs to AiSList.
 Lead with a single labeled channel lookup. Keep the privacy note and a working
 example beside it. Place results above the aggregate series and include the
 identifier, source, release range and recorded changes. Never infer authorship.
+
+## Release comparison
+
+Give comparison its own view. Keep the range and change counts in one rail,
+then align both endpoint statuses beside the same identifier. Teal indicates
+entry, coral removal and amber transfer. Every status is readable without color.
+On narrow screens, place controls above the disclosure rows.
