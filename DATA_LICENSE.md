@@ -1,7 +1,7 @@
 # Data sources and licensing
 
 The MIT license covers our code. Third-party datasets retain their own terms.
-No dataset is bundled in this initial specification.
+The data branch stores the latest signed release, signed manifests and gzip-compressed changes. We reconstruct earlier counts by reversing those changes. Unknown dates remain null.
 
 ## YouTube channels
 
@@ -10,7 +10,7 @@ is available via the [Flow mirror](https://github.com/Flow-Tube/AIlist)
 under [CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/).
 Use the data only for noncommercial purposes. Keep credit, license links,
 source version and a notice of changes with the archive, site and exports.
-Planned changes include aggregating counts, comparing releases and indexing
+Processing includes aggregating counts and comparing releases by
 identifiers. List membership reflects the source's classification.
 
 ## YouTube Music (planned)

@@ -4,9 +4,9 @@ import { dirname } from 'node:path'
 import { flowKey, verifyManifest, verifySnapshot } from './verify.ts'
 
 const base = 'https://ailist.flow-tube.org/v1/aislist/'
-type Get = (url: string, options: RequestInit) => Promise<Response>
+export type Get = (url: string, options: RequestInit) => Promise<Response>
 
-async function download(get: Get, path: string) {
+export async function download(get: Get, path: string) {
   const response = await get(base + path, { redirect: 'error', signal: AbortSignal.timeout(30000) })
   if (response.status !== 200) throw Error(path + ' HTTP ' + response.status)
   return response
