@@ -23,3 +23,9 @@ Give comparison its own view. Keep the range and change counts in one rail,
 then align both endpoint statuses beside the same identifier. Teal indicates
 entry, coral removal and amber transfer. Every status is readable without color.
 On narrow screens, place controls above the disclosure rows.
+
+## Trends
+The latest release dial uses the share of additions and removals among blocklist
+handle changes. Text shows both counts. The trend window covers consecutive
+versions and treats the first point as a baseline. Each peak links to the
+relevant entries and distinguishes the net change from the filtered row count.

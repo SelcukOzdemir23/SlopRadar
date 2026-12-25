@@ -74,3 +74,10 @@ endpoint status differs. The range, identifier type and change filter are
 shareable. Search text stays local. Expand a row to inspect its archived
 history or follow the identifier to YouTube. Handles can change owners.
 CSV and JSON downloads include all matching rows and data attribution.
+
+## Release trends
+
+Choose the last 10, 20 or all consecutive releases. Net change measures
+the difference between the first and last count. The largest net rise and
+drop open the entries that joined or left that list, including transfers.
+The full history table remains available below the selected chart window.
