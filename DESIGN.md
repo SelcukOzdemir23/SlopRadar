@@ -12,3 +12,7 @@ variables in src/styles/site.css. No animation loop or external fonts.
 
 Test English and Turkish, both themes, keyboard navigation, reduced motion,
 and narrow screens. List status always belongs to AiSList.
+
+Lead with a single labeled channel lookup. Keep the privacy note and a working
+example beside it. Place results above the aggregate series and include the
+identifier, source, release range and recorded changes. Never infer authorship.
