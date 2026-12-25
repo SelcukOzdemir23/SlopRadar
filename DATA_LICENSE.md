@@ -23,3 +23,6 @@ document transformations and include the applicable notices and license text.
 The on-demand channels.json index includes current identifiers, contiguous
 historical changes and example handles selected by change frequency. These
 AiSList data retain the same CC BY-NC 4.0 terms and attribution above.
+
+Comparison exports contain filtered changes derived from AiSList under
+the same CC BY-NC 4.0 terms. Keep the attribution included in each export.

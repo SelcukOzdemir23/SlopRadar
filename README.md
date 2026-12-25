@@ -65,3 +65,12 @@ to see a real list history. Video links are unsupported. The first valid lookup
 loads one versioned index for all searches. Queries stay in the tab.
 A handle and an ID are checked independently. History starts at the oldest
 release reachable through consecutive verified changes.
+
+## Release comparison
+
+[Compare releases](https://selcukozdemir23.github.io/SlopRadar/#compare)
+within the latest continuous archive. Each identifier appears once if its
+endpoint status differs. The range, identifier type and change filter are
+shareable. Search text stays local. Expand a row to inspect its archived
+history or follow the identifier to YouTube. Handles can change owners.
+CSV and JSON downloads include all matching rows and data attribution.
