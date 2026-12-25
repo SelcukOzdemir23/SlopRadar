@@ -13,9 +13,11 @@ export const flowKey = {
 const envelopeSchema = z.object({ key_id: z.string(), payload: z.base64(), sig: z.base64() })
 const header = { list: z.literal('aislist'), schema: z.literal(1), version: z.int().positive() }
 const count = z.int().nonnegative()
+const digest = z.object({ path: z.string(), bytes: z.int().positive(), sha256: z.string().regex(/^[a-f0-9]{64}$/) })
 const manifestSchema = z.object({
   ...header, generated_at: z.iso.datetime(),
-  snapshot: z.object({ path: z.string(), bytes: z.int().positive(), sha256: z.string().regex(/^[a-f0-9]{64}$/) }),
+  snapshot: digest,
+  deltas: z.array(digest.extend({ to: z.int().min(2) })).default([]),
   counts: z.object({ block_handles: count, block_ids: count, warn_handles: count, warn_ids: count }),
   source: z.object({
     name: z.literal('AiSList'), commit: z.string().regex(/^[a-f0-9]{40}$/),
@@ -40,9 +42,13 @@ export function verifyManifest(input: unknown, key: typeof flowKey) {
   return { envelope, manifest }
 }
 
+export function verifyFile(bytes: Buffer, expected: z.infer<typeof digest>) {
+  if (bytes.length !== expected.bytes) throw Error('size mismatch')
+  if (createHash('sha256').update(bytes).digest('hex') !== expected.sha256) throw Error('hash mismatch')
+}
+
 export function verifySnapshot(bytes: Buffer, manifest: z.infer<typeof manifestSchema>) {
-  if (bytes.length !== manifest.snapshot.bytes) throw Error('size mismatch')
-  if (createHash('sha256').update(bytes).digest('hex') !== manifest.snapshot.sha256) throw Error('hash mismatch')
+  verifyFile(bytes, manifest.snapshot)
   const data = snapshotSchema.parse(JSON.parse(decoder.decode(bytes)))
   if (data.version !== manifest.version) throw Error('version mismatch')
   for (const kind of ['handles', 'ids'] as const) {
@@ -56,4 +62,7 @@ export function verifySnapshot(bytes: Buffer, manifest: z.infer<typeof manifestS
       }
     }
   }
+  return data
 }
+
+export const identifiers = { handles: group.shape.handles, ids: group.shape.ids }

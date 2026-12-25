@@ -1,7 +1,7 @@
 # SlopRadar
 
 An open-source explorer for changes to community-maintained YouTube channel lists.
-SlopRadar is a working title. The first release verifies the latest AiSList snapshot locally.
+SlopRadar is a working title. The project verifies AiSList snapshots and records release history.
 
 ## Local verification
 
@@ -14,7 +14,7 @@ npm test
 npm run sync
 ```
 
-Only the sync step contacts Flow. It saves the verified list under
+Of these commands, only the sync step contacts Flow. It saves the verified list under
 `.cache/aislist.json` and skips the snapshot download on a healthy repeat.
 Run one sync at a time. The cache is excluded from Git. See the
 [update contract](specs/001-verified-data-pipeline/contracts/update.md).
@@ -31,3 +31,21 @@ verified history. Search indexes will load on demand.
 
 See [development rules](AGENTS.md) and [data attribution](DATA_LICENSE.md).
 The [MIT license](LICENSE) covers original project code.
+
+## Version archive
+
+The [data branch](https://github.com/SelcukOzdemir23/SlopRadar/tree/data)
+stores the latest verified snapshot, signed manifests, compressed deltas and
+[summary rows](https://github.com/SelcukOzdemir23/SlopRadar/blob/data/history.json).
+Read the [attribution and noncommercial terms](DATA_LICENSE.md) before reuse.
+
+Run `npm run archive` to start a separate local history in `.cache/archive`.
+To continue the published history instead, clone the data branch into that
+empty location before running the command. Local runs never push.
+The Archive AiSList workflow checks daily at 04:47 UTC and supports manual runs.
+
+Each row represents a release. Earlier counts are reconstructed by reversing
+verified changes. A null date means the publication time was unavailable.
+A null change means there is no verified transition into that release.
+An interrupted sequence names the last known version in `gapAfterVersion`.
+Handles and channel IDs overlap and must be counted separately.
