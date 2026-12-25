@@ -3,6 +3,14 @@
 An open-source explorer for changes to community-maintained YouTube channel lists.
 SlopRadar is a working title. The project verifies AiSList snapshots and records release history.
 
+[Open dashboard](https://selcukozdemir23.github.io/SlopRadar/) · [Türkçe](https://selcukozdemir23.github.io/SlopRadar/tr/)
+
+## Dashboard
+
+Use Node 24+ and run `npm ci`, then `npm run archive` to prepare the data.
+Start Astro with `npm run dev` and open the displayed URL under /SlopRadar/.
+Run `npm run check` and `npm run build` to validate the static pages.
+
 ## Local verification
 
 With Node.js 24 or newer, run the following commands from the project root.
@@ -25,8 +33,8 @@ Run one sync at a time. The cache is excluded from Git. See the
 - v1 — add trend charts, exports and source notes, then check accessibility and performance before release.
 - Later — explore YouTube Music artist history in a dedicated view. A CLI and weekly reports are optional.
 
-The planned static site uses Astro and TypeScript. GitHub Actions will publish
-to Pages when code or verified data changes. A separate data branch will keep
+The static site uses Astro and TypeScript. GitHub Actions publishes
+to Pages when code or verified data changes. A separate data branch keeps
 verified history. Search indexes will load on demand.
 
 See [development rules](AGENTS.md) and [data attribution](DATA_LICENSE.md).
