@@ -57,3 +57,11 @@ verified changes. A null date means the publication time was unavailable.
 A null change means there is no verified transition into that release.
 An interrupted sequence names the last known version in `gapAfterVersion`.
 Handles and channel IDs overlap and must be counted separately.
+
+## Channel explorer
+
+Enter an @handle, a UC channel ID or a YouTube channel URL. Try an example
+to see a real list history. Video links are unsupported. The first valid lookup
+loads one versioned index for all searches. Queries stay in the tab.
+A handle and an ID are checked independently. History starts at the oldest
+release reachable through consecutive verified changes.
